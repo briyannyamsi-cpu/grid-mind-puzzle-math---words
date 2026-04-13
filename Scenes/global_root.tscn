@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://2ln5l8ftsmg1"]
+
+[ext_resource type="Script" uid="uid://cbkncy0k26ake" path="res://ScoreManager.cs" id="1_tjkbx"]
+
+[node name="GlobalRoot" type="Node"]
+script = ExtResource("1_tjkbx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]

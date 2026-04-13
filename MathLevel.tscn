@@ -1,0 +1,103 @@
+[gd_scene load_steps=5 format=3 uid="uid://cvbxuf2m7qxxr"]
+
+[ext_resource type="Texture2D" uid="uid://by5lshd03s4hm" path="res://Image/Copilot_20260315_223846.png" id="1_1cu8a"]
+[ext_resource type="Script" path="res://MathLevel.gd" id="1_xrl4v"]
+
+[sub_resource type="Environment" id="Environment_xrl4v"]
+glow_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrl4v"]
+bg_color = Color(0.74775046, 0.4220172, 0.5611507, 0.44705883)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MathLevel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_xrl4v")
+
+[node name="ColorRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1cu8a")
+expand_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_xrl4v")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(500, 600)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -628.0
+offset_top = -295.0
+offset_right = 634.0
+offset_bottom = 305.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(500, 600)
+layout_direction = 4
+layout_mode = 2
+alignment = 1
+
+[node name="HeaderHBox" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 500
+
+[node name="LivesLabel" type="Label" parent="CenterContainer/VBoxContainer/HeaderHBox"]
+layout_mode = 2
+text = "❤️❤️❤️"
+
+[node name="TimerLabel" type="Label" parent="CenterContainer/VBoxContainer/HeaderHBox"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 20.0
+
+[node name="ScoreLabel" type="Label" parent="CenterContainer/VBoxContainer/HeaderHBox"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_xrl4v")
+text = "SCORE: 0000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="SuggestionsHBox" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="GameTimer" type="Timer" parent="."]
+
+[node name="AdPopup" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
