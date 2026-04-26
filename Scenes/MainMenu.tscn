@@ -1,146 +1,271 @@
-[gd_scene load_steps=11 format=3 uid="uid://bnjnuq3r5q486"]
+[gd_scene load_steps=16 format=3 uid="uid://dloh6l1wh2b8a"]
 
-[ext_resource type="Script" uid="uid://desoeux56cvta" path="res://MainMenu.cs" id="1_i26rj"]
-[ext_resource type="Texture2D" uid="uid://58g5pv0jxxxr" path="res://Image/87b26148-c2a5-446f-8fa9-c43e5ecca099.jpg" id="2_eiy7p"]
+[ext_resource type="Script" uid="uid://v5hsxturyalf" path="res://Scripts/MainMenu.gd" id="1_mainmenu"]
+[ext_resource type="Texture2D" uid="uid://tkwj0gnrbws8" path="res://Image/Gemini_Generated_Image_em00f9em00f9em00.png" id="2_bg"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2xy7"]
-draw_center = false
+[sub_resource type="SystemFont" id="SystemFont_853f1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = SubResource("SystemFont_853f1")
+font_size = 46
+font_color = Color(0.92, 0.98, 1, 1)
+outline_size = 10
+outline_color = Color(0, 0.45, 0.85, 1)
+shadow_size = 28
+shadow_color = Color(0, 0.55, 1, 0.45)
+shadow_offset = Vector2(3, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_neon_cyan"]
+bg_color = Color(0, 0.72, 0.95, 0.88)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0.8980392, 1, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+border_color = Color(0.45, 0.95, 1, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0.85, 1, 0.45)
+shadow_size = 14
+shadow_offset = Vector2(0, 4)
 
-[sub_resource type="Theme" id="Theme_fimr5"]
-Button/styles/focus = SubResource("StyleBoxFlat_e2xy7")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qoqlk"]
-bg_color = Color(0.11372549, 0.65882355, 0.8392157, 0.5921569)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7a2f"]
-bg_color = Color(0.5803922, 1, 0.105882354, 0.47058824)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cqjrg"]
-draw_center = false
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_neon_cyan_hover"]
+bg_color = Color(0.08, 0.82, 1, 0.95)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0.8980392, 1, 1)
+border_color = Color(0.7, 1, 1, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_neon_green"]
+bg_color = Color(0, 0.88, 0.52, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 1, 0.65, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 1, 0.55, 0.4)
+shadow_size = 14
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_neon_green_hover"]
+bg_color = Color(0.1, 0.95, 0.58, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.65, 1, 0.75, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sys"]
+bg_color = Color(0.83607876, 0.6321451, 0.37446308, 0.9764706)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9051391, 0.7813866, 0.47808516, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.2, 0.4, 1, 0.2)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sys_hover"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9051391, 0.7813866, 0.47808516, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_853f1"]
+bg_color = Color(0.45882353, 0.5568628, 0.98039216, 0.78431374)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45882353, 0.5568628, 0.98039216, 0.78431374)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eiy7p"]
-bg_color = Color(0.8666667, 0.7254902, 0.16470589, 0.5921569)
-border_color = Color(0.29411766, 0.29411766, 0.29411766, 0.5764706)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8saeu"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45882353, 0.5568628, 0.98039216, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.45882353, 0.5568628, 0.98039216, 0.78431374)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit"]
+bg_color = Color(0.8509804, 0.30588236, 0.20392157, 0.8784314)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8509804, 0.30588236, 0.20392157, 0.8784314)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ghw46"]
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iwfq2"]
-bg_color = Color(0.7254902, 0.43529412, 0.41960785, 0.7176471)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit_hover"]
+bg_color = Color(0.6900712, 0.5628493, 0.58058983, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.5, 0.6, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7r1g0"]
-bg_color = Color(0.5803922, 1, 0.105882354, 0.47058824)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[node name="MainMenu" type="CanvasLayer"]
+script = ExtResource("1_mainmenu")
 
-[node name="MainMenu" type="Control"]
-layout_mode = 3
+[node name="BackgroundTexture" type="TextureRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_fimr5")
-script = ExtResource("1_i26rj")
-
-[node name="Background" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("2_eiy7p")
+texture = ExtResource("2_bg")
 expand_mode = 1
+stretch_mode = 6
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 429.0
-offset_top = -271.0
-offset_right = -441.0
-offset_bottom = -94.0
+[node name="TitleLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.5
+offset_top = -159.5
+offset_right = 220.5
+offset_bottom = 29.5
 grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 40
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "GRIDMIND PUZZLE
+MAT & WORDS"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
-layout_mode = 2
+[node name="ModeRow" type="HBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -167.5
+offset_top = 175.0
+offset_right = 169.5
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 28
 
-[node name="Control" type="Control" parent="MarginContainer/VBoxContainer"]
+[node name="MathColumn" type="VBoxContainer" parent="ModeRow"]
 layout_mode = 2
-size_flags_vertical = 3
-
-[node name="ButtonsContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="ButtonMaths" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
+[node name="MathBtn" type="Button" parent="ModeRow/MathColumn"]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_qoqlk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_h7a2f")
-theme_override_styles/focus = SubResource("StyleBoxFlat_cqjrg")
-text = "[ LOGIQUE MATHS ]"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_neon_cyan")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_neon_cyan_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_neon_cyan_hover")
+text = "MATH LOGIC"
 
-[node name="ButtonWords" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
+[node name="WordColumn" type="VBoxContainer" parent="ModeRow"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_eiy7p")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_h7a2f")
-text = "[ LOGIQUE WORDS ]"
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
 
-[node name="ButtonLeaderboard" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
+[node name="WordBtn" type="Button" parent="ModeRow/WordColumn"]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_iwfq2")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_7r1g0")
-text = "[ CLASSEMENT MONDIAL ]"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_neon_green")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_neon_green_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_neon_green_hover")
+text = "WORD LOGIC"
 
-[node name="FadeOverlay" type="ColorRect" parent="."]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="SystemRow" type="HBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -267.0
+offset_top = 270.0
+offset_right = 269.0
+offset_bottom = 324.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-color = Color(0.11119685, 0.11119684, 0.11119684, 1)
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="LeaderboardBtn" type="Button" parent="SystemRow"]
+custom_minimum_size = Vector2(168, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_sys")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sys_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sys_hover")
+text = "LEARDERBOARD"
+
+[node name="SettingsBtn" type="Button" parent="SystemRow"]
+custom_minimum_size = Vector2(168, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_853f1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sys_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8saeu")
+text = "CONFIG"
+
+[node name="ExitBtn" type="Button" parent="SystemRow"]
+custom_minimum_size = Vector2(168, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_exit")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ghw46")
+theme_override_styles/hover = SubResource("StyleBoxFlat_exit_hover")
+text = "EXIT"

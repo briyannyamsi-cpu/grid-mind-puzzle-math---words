@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "categories": {
+    "ANIMAUX": {
+      "count": 15,
+      "chunk": "chunks/animaux.json",
+      "preload": ["CHAT", "CHIEN", "LION", "PANDA"]
+    },
+    "TECHNOLOGIE": {
+      "count": 15,
+      "chunk": "chunks/technologie.json",
+      "preload": ["ROBOT", "LASER", "NEON", "CODE"]
+    },
+    "ESPACE": {
+      "count": 15,
+      "chunk": "chunks/espace.json",
+      "preload": ["ETOILE", "PLANETE", "LUNE", "SOLEIL"]
+    },
+    "PAYS": {
+      "count": 15,
+      "chunk": "chunks/pays.json",
+      "preload": ["FRANCE", "CANADA", "JAPON", "MAROC"]
+    },
+    "SCIENCES": {
+      "count": 120,
+      "chunk": "chunks/sciences.json",
+      "preload": ["ATOME", "MOLECULE", "ELECTRON", "PROTON"]
+    }
+  }
+}
+

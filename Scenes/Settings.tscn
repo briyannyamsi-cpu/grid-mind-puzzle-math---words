@@ -1,0 +1,494 @@
+[gd_scene load_steps=20 format=3 uid="uid://settings001"]
+
+[ext_resource type="Script" uid="uid://cfa5ao8siifhq" path="res://Scripts/Settings.gd" id="1_settings"]
+[ext_resource type="Texture2D" uid="uid://tkwj0gnrbws8" path="res://Image/Gemini_Generated_Image_em00f9em00f9em00.png" id="2_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.05, 0.08, 0.15, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.5, 0.9, 0.6)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0, 0.4, 0.8, 0.4)
+shadow_size = 25
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 42
+outline_size = 8
+outline_color = Color(0, 0.5, 0.9, 1)
+shadow_size = 20
+shadow_color = Color(0, 0.6, 1, 0.5)
+shadow_offset = Vector2(3, 4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_section"]
+font_size = 24
+font_color = Color(0, 0.85, 1, 1)
+outline_size = 4
+outline_color = Color(0, 0.3, 0.6, 0.8)
+
+[sub_resource type="LabelSettings" id="LabelSettings_value"]
+font_size = 20
+font_color = Color(0.7, 0.9, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
+bg_color = Color(0.15, 0.2, 0.3, 0.8)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+bg_color = Color(0, 0.8, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_option_btn"]
+bg_color = Color(0.12, 0.18, 0.28, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.6, 0.9, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_color_cyan"]
+bg_color = Color(0, 0.9, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_color_selected"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.9, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+shadow_color = Color(0, 0.9, 1, 0.8)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_color_green"]
+bg_color = Color(0, 1, 0.5, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_color_orange"]
+bg_color = Color(1, 0.6, 0, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_color_purple"]
+bg_color = Color(0.8, 0.2, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_color_yellow"]
+bg_color = Color(1, 0.9, 0, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_back"]
+bg_color = Color(0.9, 0.25, 0.35, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.5, 0.6, 0.9)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(1, 0.3, 0.4, 0.4)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_back_hover"]
+bg_color = Color(1, 0.35, 0.45, 0.85)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.6, 0.7, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(1, 0.4, 0.5, 0.6)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_neon"]
+bg_color = Color(0, 0.7, 0.9, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.9, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0.8, 1, 0.5)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_neon_hover"]
+bg_color = Color(0.1, 0.8, 1, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5, 0.95, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0.9, 1, 0.7)
+shadow_size = 20
+
+[node name="Settings" type="CanvasLayer"]
+script = ExtResource("1_settings")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundOverlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "⚙️ SETTINGS"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AudioSection" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "🔊 AUDIO"
+label_settings = SubResource("LabelSettings_section")
+
+[node name="MusicHBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="MusicLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/MusicHBox"]
+layout_mode = 2
+text = "Music"
+label_settings = SubResource("LabelSettings_value")
+
+[node name="Spacer" type="Control" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/MusicHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MusicValue" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/MusicHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "70%"
+label_settings = SubResource("LabelSettings_value")
+
+[node name="MusicSlider" type="HSlider" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill")
+max_value = 1.0
+step = 0.01
+value = 0.7
+
+[node name="SFXHBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="SFXLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/SFXHBox"]
+layout_mode = 2
+text = "Sound FX"
+label_settings = SubResource("LabelSettings_value")
+
+[node name="Spacer2" type="Control" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/SFXHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SFXValue" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/SFXHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+label_settings = SubResource("LabelSettings_value")
+
+[node name="SFXSlider" type="HSlider" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill")
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[node name="GraphicsSeparator" type="HSeparator" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="GraphicsSection" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "🎮 GRAPHICS"
+label_settings = SubResource("LabelSettings_section")
+
+[node name="ResolutionHBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="ResolutionLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/ResolutionHBox"]
+layout_mode = 2
+text = "Resolution"
+label_settings = SubResource("LabelSettings_value")
+
+[node name="Spacer3" type="Control" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/ResolutionHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResolutionOption" type="OptionButton" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/ResolutionHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_option_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_option_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_option_btn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_option_btn")
+selected = 1
+item_count = 5
+popup/item_0/text = "1280x720 (HD)"
+popup/item_0/id = 0
+popup/item_1/text = "1920x1080 (Full HD)"
+popup/item_1/id = 1
+popup/item_2/text = "2560x1440 (2K)"
+popup/item_2/id = 2
+popup/item_3/text = "3840x2160 (4K)"
+popup/item_3/id = 3
+popup/item_4/text = "Fullscreen"
+popup/item_4/id = 4
+
+[node name="QualityHBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="QualityLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/QualityHBox"]
+layout_mode = 2
+text = "Quality"
+label_settings = SubResource("LabelSettings_value")
+
+[node name="Spacer4" type="Control" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/QualityHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="QualityOption" type="OptionButton" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/QualityHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_option_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_option_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_option_btn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_option_btn")
+selected = 1
+item_count = 3
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+
+[node name="LanguageSeparator" type="HSeparator" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="LanguageSection" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "🌍 LANGUAGE"
+label_settings = SubResource("LabelSettings_section")
+
+[node name="LanguageHBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="LanguageLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/LanguageHBox"]
+layout_mode = 2
+text = "Language"
+label_settings = SubResource("LabelSettings_value")
+
+[node name="Spacer5" type="Control" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/LanguageHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LanguageOption" type="OptionButton" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/LanguageHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_option_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_option_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_option_btn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_option_btn")
+selected = 0
+item_count = 2
+popup/item_0/text = "🇺🇸 English"
+popup/item_0/id = 0
+popup/item_1/text = "🇫🇷 French"
+popup/item_1/id = 1
+
+[node name="ColorSeparator" type="HSeparator" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ColorSection" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "🎨 ACCENT COLOR"
+label_settings = SubResource("LabelSettings_section")
+
+[node name="ColorHBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ColorCyan" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/ColorHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_color_cyan")
+theme_override_styles/hover = SubResource("StyleBoxFlat_color_selected")
+
+[node name="ColorGreen" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/ColorHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_color_green")
+theme_override_styles/hover = SubResource("StyleBoxFlat_color_selected")
+
+[node name="ColorOrange" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/ColorHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_color_orange")
+theme_override_styles/hover = SubResource("StyleBoxFlat_color_selected")
+
+[node name="ColorPurple" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/ColorHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_color_purple")
+theme_override_styles/hover = SubResource("StyleBoxFlat_color_selected")
+
+[node name="ColorYellow" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/ColorHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_color_yellow")
+theme_override_styles/hover = SubResource("StyleBoxFlat_color_selected")
+
+[node name="CurrentColorLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Current: Cyan"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ButtonHBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="BackBtn" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/ButtonHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_back")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_back_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_back_hover")
+text = "← BACK"
+
+[node name="SaveBtn" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/ButtonHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_neon")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_neon_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_neon_hover")
+text = "💾 SAVE"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

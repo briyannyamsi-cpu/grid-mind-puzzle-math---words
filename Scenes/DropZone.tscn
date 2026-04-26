@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dkmd8wvc7fcc3"]
 
-[ext_resource type="Script" uid="uid://chxvq8yeax7kp" path="res://DropZone.gd" id="1_ev1y1"]
+[ext_resource type="Script" uid="uid://chxvq8yeax7kp" path="res://Scripts/DropZone.gd" id="1_ev1y1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ev1y1"]
 bg_color = Color(0, 0, 0, 0.39215687)

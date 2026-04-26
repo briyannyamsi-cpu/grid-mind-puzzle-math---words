@@ -15,13 +15,20 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="GridMind Puzzle: Math & Words"
-run/main_scene="uid://bnjnuq3r5q486"
+run/main_scene="res://Scenes/MainMenu.tscn"
 config/features=PackedStringArray("4.5", "C#", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
-ScoreManager="*res://ScoreManager.cs"
+ProfileManager="*res://Scripts/ProfileManager.gd"
+ScoreManager="*res://Scripts/ScoreManager.cs"
+GameSession="*res://Scripts/GameSession.cs"
+WordRepository="*res://Scripts/WordRepository.cs"
+AdsManager="*res://Scripts/AdsManager.cs"
+SettingsManager="*res://Scripts/SettingsManager.gd"
+GameAudio="*res://Scripts/GameAudio.gd"
+TranslationManager="*res://Scripts/TranslationManager.gd"
 
 [display]
 

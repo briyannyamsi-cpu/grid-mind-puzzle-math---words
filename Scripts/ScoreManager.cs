@@ -9,6 +9,22 @@ public partial class ScoreManager : Node
 
 	public int TotalScore => MathScore + WordScore;
 
+	/// <summary>Interop GDScript : appeler via <c>call("GetMathScore")</c> (snake_case auto non fiable selon versions).</summary>
+	public int GetMathScore()
+	{
+		return MathScore;
+	}
+
+	public int GetWordScore()
+	{
+		return WordScore;
+	}
+
+	public int GetTotalScore()
+	{
+		return MathScore + WordScore;
+	}
+
 	// Sauvegarde locale simple
 	private const string SavePath = "user://gridmind_score.save";
 
@@ -20,7 +36,7 @@ public partial class ScoreManager : Node
 	public void AddMathPoints(int points)
 	{
 		MathScore += points;
-		if (MathScore < 0) MathScore = 0; // Pas de score négatif
+		if (MathScore < 0) MathScore = 0;
 		SaveScore();
 	}
 
@@ -29,6 +45,33 @@ public partial class ScoreManager : Node
 		WordScore += points;
 		if (WordScore < 0) WordScore = 0;
 		SaveScore();
+	}
+	
+	/// <summary>Soumet les scores actuels au leaderboard local</summary>
+	public void SubmitToLeaderboard(string playerName)
+	{
+		if (string.IsNullOrEmpty(playerName))
+			playerName = "Anonymous";
+		
+		var leaderboard = GetNode<LeaderboardService>("/root/LeaderboardService");
+		if (leaderboard != null)
+		{
+			// Soumettre Math
+			leaderboard.Call("SubmitScoreLocal", playerName, MathScore, 0);
+			// Soumettre Word
+			leaderboard.Call("SubmitScoreLocal", playerName, WordScore, 1);
+			// Soumettre Total
+			leaderboard.Call("SubmitScoreLocal", playerName, MathScore + WordScore, 2);
+			GD.Print($"Scores soumis au leaderboard: {playerName} - Math: {MathScore}, Word: {WordScore}");
+		}
+	}
+	
+	/// <summary>Réinitialise les scores pour une nouvelle session</summary>
+	public void ResetSessionScores()
+	{
+		// Les scores cumulés restent, mais on pourrait vouloir
+		// sauvegarder une "session" séparée si nécessaire
+		GD.Print("Session scores prêts pour nouvelle partie");
 	}
 
 	private void SaveScore()

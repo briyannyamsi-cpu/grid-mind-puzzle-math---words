@@ -1,0 +1,153 @@
+[gd_scene load_steps=9 format=3 uid="uid://ctpoteoa4ryv3"]
+
+[ext_resource type="Script" uid="uid://botaxs6pjfaa2" path="res://Scripts/MainMenu.gd" id="1_mainmenu"]
+[ext_resource type="Texture2D" uid="uid://tkwj0gnrbws8" path="res://Image/Gemini_Generated_Image_em00f9em00f9em00.png" id="2_853f1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_math"]
+bg_color = Color(0.18, 0.8, 0.44, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_math_pressed"]
+bg_color = Color(0.15, 0.65, 0.35, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_word"]
+bg_color = Color(0.2, 0.6, 0.86, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_word_pressed"]
+bg_color = Color(0.17, 0.5, 0.72, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom"]
+bg_color = Color(0.35, 0.37, 0.41, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom_pressed"]
+bg_color = Color(0.28, 0.3, 0.33, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="MainMenu" type="CanvasLayer"]
+script = ExtResource("1_mainmenu")
+
+[node name="BackgroundTexture" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_853f1")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundOverlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 40
+
+[node name="MainLayout" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/MainLayout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "GRIDMIND"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="MarginContainer/MainLayout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "PUZZLE - Math & Words"
+horizontal_alignment = 1
+
+[node name="Spacing1" type="Control" parent="MarginContainer/MainLayout"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="ButtonsLayout" type="VBoxContainer" parent="MarginContainer/MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="MathBtn" type="Button" parent="MarginContainer/MainLayout/ButtonsLayout"]
+custom_minimum_size = Vector2(380, 65)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_math")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_math_pressed")
+text = "🧮 MATH LEVELS"
+
+[node name="WordBtn" type="Button" parent="MarginContainer/MainLayout/ButtonsLayout"]
+custom_minimum_size = Vector2(380, 65)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_word")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_word_pressed")
+text = "🔤 WORD SEARCH"
+
+[node name="Spacing2" type="Control" parent="MarginContainer/MainLayout"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="BottomBar" type="HBoxContainer" parent="MarginContainer/MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="LeaderboardBtn" type="Button" parent="MarginContainer/MainLayout/BottomBar"]
+custom_minimum_size = Vector2(170, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_bottom")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bottom_pressed")
+text = "🏆 Leaderboard"
+
+[node name="SettingsBtn" type="Button" parent="MarginContainer/MainLayout/BottomBar"]
+custom_minimum_size = Vector2(160, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_bottom")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bottom_pressed")
+text = "⚙️ Settings"
+
+[node name="ExitBtn" type="Button" parent="MarginContainer/MainLayout/BottomBar"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_bottom")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bottom_pressed")
+text = "🚪 Exit"

@@ -1,0 +1,38 @@
+Audio — conserver pour publication (boutiques, site, écran crédits in-game)
+
+═══════════════════════════════════════════════════════════════════
+MUSIQUE DE FOND (menu & gameplay)
+═══════════════════════════════════════════════════════════════════
+Source : OpenGameArt.org — collection "For Puzzle Game (MintoDog's music)"
+Auteur : MintoDog
+Licence : CC0 1.0 (Public Domain)
+          https://creativecommons.org/publicdomain/zero/1.0/
+
+Fichiers locaux :
+  res://Audio/bgm_menu.ogg
+  res://Audio/bgm_math.ogg
+  res://Audio/bgm_word.ogg
+
+Pages source :
+  https://opengameart.org/content/cozy-puzzle-stage-select
+  https://opengameart.org/content/cozy-puzzle-in-game-1
+  https://opengameart.org/content/cozy-puzzle-in-game-2
+
+═══════════════════════════════════════════════════════════════════
+EFFETS UI (clic / feedback court)
+═══════════════════════════════════════════════════════════════════
+Source : Kenney — "Interface Sounds"
+Auteur : Kenney (https://kenney.nl)
+Licence : CC0 1.0 (Public Domain)
+          https://creativecommons.org/publicdomain/zero/1.0/
+
+Fichiers locaux :
+  res://Audio/sfx_click.ogg
+  res://Audio/sfx_hover.ogg
+  res://Audio/sfx_place.ogg
+  res://Audio/sfx_correct.ogg
+  res://Audio/sfx_wrong.ogg
+  res://Audio/sfx_win.ogg
+
+Page source :
+  https://kenney.nl/assets/interface-sounds

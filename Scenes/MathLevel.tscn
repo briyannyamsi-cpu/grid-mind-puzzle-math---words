@@ -1,17 +1,46 @@
-[gd_scene load_steps=5 format=3 uid="uid://bexcuntiycu3k"]
+[gd_scene load_steps=9 format=3 uid="uid://bexcuntiycu3k"]
 
-[ext_resource type="Texture2D" uid="uid://by5lshd03s4hm" path="res://Image/Copilot_20260315_223846.png" id="1_1cu8a"]
-[ext_resource type="Script" uid="uid://dt8u0aw2waupu" path="res://MathLevel.gd" id="1_xrl4v"]
+[ext_resource type="Script" uid="uid://ytab3smg3jv1" path="res://Scripts/MathLevel.gd" id="1_paj8w"]
+[ext_resource type="Texture2D" uid="uid://by5lshd03s4hm" path="res://Image/Copilot_20260315_223846.png" id="2_uekkg"]
 
-[sub_resource type="Environment" id="Environment_xrl4v"]
-glow_enabled = true
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bg"]
+texture = ExtResource("2_uekkg")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrl4v"]
-bg_color = Color(0.74775046, 0.4220172, 0.5611507, 0.44705883)
+[sub_resource type="LabelSettings" id="LabelSettings_header"]
+font_color = Color(0, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_timer"]
+font_color = Color(0, 0.8, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu"]
+bg_color = Color(0, 0.4, 0.8, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xrl4v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_palette_frame"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.05, 0.1, 0.25, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.8, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="MathLevel" type="Control"]
 layout_mode = 3
@@ -20,78 +49,102 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_xrl4v")
+script = ExtResource("1_paj8w")
 
-[node name="ColorRect" type="TextureRect" parent="."]
+[node name="Background" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_1cu8a")
-expand_mode = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_bg")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_xrl4v")
-
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -581.5
-offset_top = -336.58002
-offset_right = 581.5
-offset_bottom = 263.41998
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(500, 600)
-layout_mode = 2
-
-[node name="HeaderHBox" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 500
-
-[node name="LivesLabel" type="Label" parent="CenterContainer/VBoxContainer/HeaderHBox"]
-layout_mode = 2
-text = "❤️❤️❤️"
-
-[node name="TimerLabel" type="Label" parent="CenterContainer/VBoxContainer/HeaderHBox"]
+[node name="VerticalLayout" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 1
-size_flags_stretch_ratio = 20.0
+size_flags_vertical = 3
+theme_override_constants/separation = 16
 
-[node name="ScoreLabel" type="Label" parent="CenterContainer/VBoxContainer/HeaderHBox"]
-custom_minimum_size = Vector2(32, 32)
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/VerticalLayout"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_xrl4v")
+theme_override_constants/separation = 12
+
+[node name="MistakesLabel" type="Label" parent="MarginContainer/VerticalLayout/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 20
+text = "MISTAKES: 0/3"
+label_settings = SubResource("LabelSettings_header")
+
+[node name="Spacer" type="Control" parent="MarginContainer/VerticalLayout/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerLabel" type="Label" parent="MarginContainer/VerticalLayout/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "00:00 ▶"
+label_settings = SubResource("LabelSettings_timer")
+horizontal_alignment = 2
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/VerticalLayout/TopBar"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "SCORE: 0000"
+label_settings = SubResource("LabelSettings_header")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control" type="Control" parent="CenterContainer/VBoxContainer"]
+[node name="BtnMenu" type="Button" parent="MarginContainer/VerticalLayout/TopBar"]
+custom_minimum_size = Vector2(88, 40)
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu")
+text = "Menu"
 
-[node name="GridContainer" type="GridContainer" parent="CenterContainer/VBoxContainer"]
+[node name="PuzzleArea" type="PanelContainer" parent="MarginContainer/VerticalLayout"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_xrl4v")
 
-[node name="Control2" type="Control" parent="CenterContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 40)
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VerticalLayout/PuzzleArea"]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="SuggestionsHBox" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/VerticalLayout/PuzzleArea/CenterContainer"]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 11
 
-[node name="GameTimer" type="Timer" parent="."]
+[node name="PalettePanel" type="PanelContainer" parent="MarginContainer/VerticalLayout"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_palette_frame")
 
-[node name="AdPopup" type="Panel" parent="."]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VerticalLayout/PalettePanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SuggestionsGrid" type="GridContainer" parent="MarginContainer/VerticalLayout/PalettePanel/CenterContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 7

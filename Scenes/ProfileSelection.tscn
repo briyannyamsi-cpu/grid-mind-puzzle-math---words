@@ -1,0 +1,523 @@
+[gd_scene load_steps=14 format=3 uid="uid://profile_sel_001"]
+
+[ext_resource type="Script" path="res://Scripts/ProfileSelection.gd" id="1_ps"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.02, 0.05, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.12, 0.2, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.8, 1, 0.6)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0.7, 1, 0.3)
+shadow_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_color = Color(0, 0.9, 1, 1)
+outline_size = 4
+outline_color = Color(0, 0.5, 0.7, 0.8)
+shadow_color = Color(0, 0.8, 1, 0.5)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_profile_card"]
+bg_color = Color(0.1, 0.15, 0.25, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.7, 0.9, 0.4)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_profile_selected"]
+bg_color = Color(0.15, 0.25, 0.4, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0.9, 1, 0.9)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0.9, 1, 0.5)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_empty_slot"]
+bg_color = Color(0.05, 0.08, 0.12, 0.5)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.4, 0.5, 0.3)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
+bg_color = Color(0, 0.7, 0.9, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.9, 1, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0.8, 1, 0.4)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
+bg_color = Color(0.3, 0.35, 0.4, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.6, 0.7, 0.6)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_danger"]
+bg_color = Color(0.8, 0.2, 0.2, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.4, 0.4, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input"]
+bg_color = Color(0.15, 0.2, 0.3, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.7, 0.9, 0.5)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avatar_btn"]
+bg_color = Color(0.2, 0.25, 0.35, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.7, 0.9, 0.4)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="ProfileSelection" type="CanvasLayer"]
+script = ExtResource("1_ps")
+
+[node name="Background" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="MainLayout" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Header" type="VBoxContainer" parent="MarginContainer/MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="MarginContainer/MainLayout/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+label_settings = SubResource("LabelSettings_title")
+text = "SÉLECTION DU PROFIL"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="MarginContainer/MainLayout/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6, 0.7, 0.8, 1)
+text = "Choisis ton profil pour continuer l'aventure"
+horizontal_alignment = 1
+
+[node name="ProfilesGrid" type="GridContainer" parent="MarginContainer/MainLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+
+[node name="ProfileCard1" type="PanelContainer" parent="MarginContainer/MainLayout/ProfilesGrid"]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_profile_card")
+
+[node name="Layout" type="VBoxContainer" parent="MarginContainer/MainLayout/ProfilesGrid/ProfileCard1"]
+layout_mode = 2
+alignment = 1
+
+[node name="Avatar" type="Label" parent="MarginContainer/MainLayout/ProfilesGrid/ProfileCard1/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "🎮"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="MarginContainer/MainLayout/ProfilesGrid/ProfileCard1/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+text = "Joueur 1"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="MarginContainer/MainLayout/ProfilesGrid/ProfileCard1/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.5, 0.6, 0.7, 1)
+text = "Score: 0"
+horizontal_alignment = 1
+
+[node name="SelectBtn" type="Button" parent="MarginContainer/MainLayout/ProfilesGrid/ProfileCard1/Layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 45)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+text = "SÉLECTIONNER"
+
+[node name="AddProfileCard" type="PanelContainer" parent="MarginContainer/MainLayout/ProfilesGrid"]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_empty_slot")
+
+[node name="Layout" type="VBoxContainer" parent="MarginContainer/MainLayout/ProfilesGrid/AddProfileCard"]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="Label" parent="MarginContainer/MainLayout/ProfilesGrid/AddProfileCard/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+theme_override_colors/font_color = Color(0.3, 0.4, 0.5, 1)
+text = "➕"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="MarginContainer/MainLayout/ProfilesGrid/AddProfileCard/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.4, 0.5, 0.6, 1)
+text = "Nouveau profil"
+horizontal_alignment = 1
+
+[node name="AddBtn" type="Button" parent="MarginContainer/MainLayout/ProfilesGrid/AddProfileCard/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "CRÉER"
+
+[node name="BottomBar" type="HBoxContainer" parent="MarginContainer/MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BackBtn" type="Button" parent="MarginContainer/MainLayout/BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "← Retour"
+
+[node name="VersionLabel" type="Label" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -30.0
+offset_right = -20.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.4, 0.5, 0.6, 1)
+text = "Max 4 profils"
+horizontal_alignment = 2
+
+[node name="CreateProfileDialog" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -250.0
+offset_right = 200.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Layout" type="VBoxContainer" parent="CreateProfileDialog"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="CreateProfileDialog/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0, 0.9, 1, 1)
+text = "NOUVEAU PROFIL"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CreateProfileDialog/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AvatarSection" type="VBoxContainer" parent="CreateProfileDialog/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="CreateProfileDialog/Layout/AvatarSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.8, 0.9, 1)
+text = "Choisis ton avatar:"
+
+[node name="AvatarGrid" type="GridContainer" parent="CreateProfileDialog/Layout/AvatarSection"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="EditAvatarGrid" type="GridContainer" parent="EditProfileDialog/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="CurrentAvatar" type="Label" parent="CreateProfileDialog/Layout/AvatarSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "🎮"
+horizontal_alignment = 1
+
+[node name="NameSection" type="VBoxContainer" parent="CreateProfileDialog/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="CreateProfileDialog/Layout/NameSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.8, 0.9, 1)
+text = "Nom du joueur:"
+
+[node name="NameInput" type="LineEdit" parent="CreateProfileDialog/Layout/NameSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+text = "Joueur"
+alignment = 1
+max_length = 15
+
+[node name="Spacer" type="Control" parent="CreateProfileDialog/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Buttons" type="HBoxContainer" parent="CreateProfileDialog/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="CancelBtn" type="Button" parent="CreateProfileDialog/Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Annuler"
+
+[node name="CreateBtn" type="Button" parent="CreateProfileDialog/Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+text = "Créer"
+
+[node name="EditProfileDialog" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Layout" type="VBoxContainer" parent="EditProfileDialog"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="EditProfileDialog/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0, 0.9, 1, 1)
+text = "MODIFIER"
+horizontal_alignment = 1
+
+[node name="AvatarLabel" type="Label" parent="EditProfileDialog/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.8, 0.9, 1)
+text = "Avatar:"
+
+[node name="AvatarGrid" type="GridContainer" parent="EditProfileDialog/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="EditNameInput" type="LineEdit" parent="EditProfileDialog/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+alignment = 1
+max_length = 15
+
+[node name="Spacer" type="Control" parent="EditProfileDialog/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Buttons" type="HBoxContainer" parent="EditProfileDialog/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="DeleteBtn" type="Button" parent="EditProfileDialog/Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_danger")
+text = "🗑️"
+
+[node name="CancelBtn" type="Button" parent="EditProfileDialog/Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Annuler"
+
+[node name="SaveBtn" type="Button" parent="EditProfileDialog/Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+text = "Sauver"
+
+[node name="ConfirmationDialog" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Layout" type="VBoxContainer" parent="ConfirmationDialog"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="ConfirmationDialog/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
+text = "⚠️ CONFIRMATION"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="ConfirmationDialog/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+text = "Supprimer ce profil ?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="ConfirmationDialog/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="NoBtn" type="Button" parent="ConfirmationDialog/Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Non"
+
+[node name="YesBtn" type="Button" parent="ConfirmationDialog/Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_danger")
+text = "Oui, supprimer"

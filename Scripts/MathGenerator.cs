@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
+[GlobalClass]
 public partial class MathGenerator : RefCounted
 {
 	private string[,] _solutionGrid;
@@ -10,7 +11,7 @@ public partial class MathGenerator : RefCounted
 	private int _height;
 	private Random _rand = new Random();
 
-	private class PlacedNumber { public int X, Y, Value; public bool IsHorizontal; }
+	private class PlacedNumber { public int X, Y, Value; public bool IsHorizontal; public bool IsVariable; }
 	private List<PlacedNumber> _placedNumbers = new List<PlacedNumber>();
 
 	public void Initialize(int width, int height)
@@ -37,10 +38,10 @@ public partial class MathGenerator : RefCounted
 		ClearGrids();
 		_placedNumbers.Clear();
 
-		// Amorce au centre
+		// Amorce au centre avec une équation à variable
 		int startX = 1;
 		int startY = _height / 2;
-		WriteEquation(startX, startY, 10, "+", 5, 15, true); 
+		WriteVariableEquation(startX, startY, 2, "+", 3, 7, true); // 2x + 3 = 7
 		
 		int equationsPlaced = 1;
 		int attempts = 0;
@@ -53,41 +54,64 @@ public partial class MathGenerator : RefCounted
 			PlacedNumber intersect = _placedNumbers[_rand.Next(_placedNumbers.Count)];
 			bool newIsHorizontal = !intersect.IsHorizontal;
 
-			int a = intersect.Value;
-			int b = 0, c = 0;
-			string op = "";
-			int opChoice = _rand.Next(4); 
+			// 50% de chance de générer une équation avec variable
+			bool useVariable = _rand.Next(2) == 0 && equationsPlaced > 1;
 
-			if (opChoice == 0) { op = "+"; b = _rand.Next(1, maxVal); c = a + b; }
-			else if (opChoice == 1) { 
-				op = "-"; 
-				b = (a <= 1) ? 1 : _rand.Next(1, a); 
-				c = a - b; 
-			}
-			else if (opChoice == 2) { op = "x"; b = _rand.Next(1, 11); c = a * b; }
-			else { 
-				op = "/";
-				List<int> divisors = new List<int>();
-				for (int i = 1; i <= a; i++) if (a % i == 0) divisors.Add(i);
-				b = divisors[_rand.Next(divisors.Count)];
-				c = a / b;
-			}
-
-			int dx = newIsHorizontal ? 1 : 0;
-			int dy = newIsHorizontal ? 0 : 1;
-
-			// On vérifie si on peut placer l'opérateur, le second chiffre, le "=" et le résultat
-			if (CanPlaceEquationPart(intersect.X + dx, intersect.Y + dy, dx, dy))
+			if (useVariable)
 			{
-				_solutionGrid[intersect.X + dx, intersect.Y + dy] = op;
-				_solutionGrid[intersect.X + (dx * 2), intersect.Y + (dy * 2)] = b.ToString();
-				_solutionGrid[intersect.X + (dx * 3), intersect.Y + (dy * 3)] = "=";
-				_solutionGrid[intersect.X + (dx * 4), intersect.Y + (dy * 4)] = c.ToString();
+				// Générer une équation du type ax + b = c
+				int a = _rand.Next(1, 6); // Coefficient de x (1-5)
+				int b = _rand.Next(1, maxVal); // Constante
+				int x = _rand.Next(1, 10); // Valeur de x
+				int c = a * x + b; // Résultat
 
-				_placedNumbers.Add(new PlacedNumber { X = intersect.X + (dx * 2), Y = intersect.Y + (dy * 2), Value = b, IsHorizontal = newIsHorizontal });
-				_placedNumbers.Add(new PlacedNumber { X = intersect.X + (dx * 4), Y = intersect.Y + (dy * 4), Value = c, IsHorizontal = newIsHorizontal });
+				int dx = newIsHorizontal ? 1 : 0;
+				int dy = newIsHorizontal ? 0 : 1;
 
-				equationsPlaced++;
+				if (CanPlaceVariableEquation(intersect.X, intersect.Y, dx, dy))
+				{
+					WriteVariableEquation(intersect.X, intersect.Y, a, "+", b, c, newIsHorizontal);
+					equationsPlaced++;
+				}
+			}
+			else
+			{
+				// Équation normale
+				int a = intersect.Value;
+				int b = 0, c = 0;
+				string op = "";
+				int opChoice = _rand.Next(4); 
+
+				if (opChoice == 0) { op = "+"; b = _rand.Next(1, maxVal); c = a + b; }
+				else if (opChoice == 1) { 
+					op = "-"; 
+					b = (a <= 1) ? 1 : _rand.Next(1, a); 
+					c = a - b; 
+				}
+				else if (opChoice == 2) { op = "x"; b = _rand.Next(1, 11); c = a * b; }
+				else { 
+					op = "/";
+					List<int> divisors = new List<int>();
+					for (int i = 1; i <= a; i++) if (a % i == 0) divisors.Add(i);
+					b = divisors[_rand.Next(divisors.Count)];
+					c = a / b;
+				}
+
+				int dx = newIsHorizontal ? 1 : 0;
+				int dy = newIsHorizontal ? 0 : 1;
+
+				if (CanPlaceEquationPart(intersect.X + dx, intersect.Y + dy, dx, dy))
+				{
+					_solutionGrid[intersect.X + dx, intersect.Y + dy] = op;
+					_solutionGrid[intersect.X + (dx * 2), intersect.Y + (dy * 2)] = b.ToString();
+					_solutionGrid[intersect.X + (dx * 3), intersect.Y + (dy * 3)] = "=";
+					_solutionGrid[intersect.X + (dx * 4), intersect.Y + (dy * 4)] = c.ToString();
+
+					_placedNumbers.Add(new PlacedNumber { X = intersect.X + (dx * 2), Y = intersect.Y + (dy * 2), Value = b, IsHorizontal = newIsHorizontal, IsVariable = false });
+					_placedNumbers.Add(new PlacedNumber { X = intersect.X + (dx * 4), Y = intersect.Y + (dy * 4), Value = c, IsHorizontal = newIsHorizontal, IsVariable = false });
+
+					equationsPlaced++;
+				}
 			}
 		}
 
@@ -109,7 +133,7 @@ public partial class MathGenerator : RefCounted
 			int ry = _rand.Next(_height);
 
 			string val = _playGrid[rx, ry];
-			if (val != "" && val != "+" && val != "-" && val != "x" && val != "/" && val != "=" && val != "HOLE")
+			if (val != "" && val != "+" && val != "-" && val != "x" && val != "/" && val != "=" && val != "HOLE" && val != "x")
 			{
 				extracted.Add(val);
 				_playGrid[rx, ry] = "HOLE";
@@ -148,6 +172,19 @@ public partial class MathGenerator : RefCounted
 		return true;
 	}
 
+	private bool CanPlaceVariableEquation(int startX, int startY, int dx, int dy)
+	{
+		// Pour les équations ax + b = c, on a besoin de 5 positions: a, x, +, b, =, c
+		for (int i = 0; i < 6; i++)
+		{
+			int cx = startX + (dx * i);
+			int cy = startY + (dy * i);
+			if (cx < 0 || cx >= _width || cy < 0 || cy >= _height) return false;
+			if (_solutionGrid[cx, cy] != "") return false;
+		}
+		return true;
+	}
+
 	private void WriteEquation(int x, int y, int a, string op, int b, int c, bool horiz)
 	{
 		int dx = horiz ? 1 : 0;
@@ -158,8 +195,27 @@ public partial class MathGenerator : RefCounted
 		_solutionGrid[x + (dx * 3), y + (dy * 3)] = "=";
 		_solutionGrid[x + (dx * 4), y + (dy * 4)] = c.ToString();
 
-		_placedNumbers.Add(new PlacedNumber { X = x, Y = y, Value = a, IsHorizontal = horiz });
-		_placedNumbers.Add(new PlacedNumber { X = x + (dx * 2), Y = y + (dy * 2), Value = b, IsHorizontal = horiz });
-		_placedNumbers.Add(new PlacedNumber { X = x + (dx * 4), Y = y + (dy * 4), Value = c, IsHorizontal = horiz });
+		_placedNumbers.Add(new PlacedNumber { X = x, Y = y, Value = a, IsHorizontal = horiz, IsVariable = false });
+		_placedNumbers.Add(new PlacedNumber { X = x + (dx * 2), Y = y + (dy * 2), Value = b, IsHorizontal = horiz, IsVariable = false });
+		_placedNumbers.Add(new PlacedNumber { X = x + (dx * 4), Y = y + (dy * 4), Value = c, IsHorizontal = horiz, IsVariable = false });
+	}
+
+	private void WriteVariableEquation(int x, int y, int a, string op, int b, int c, bool horiz)
+	{
+		int dx = horiz ? 1 : 0;
+		int dy = horiz ? 0 : 1;
+		
+		// Place: ax + b = c
+		_solutionGrid[x, y] = a.ToString();
+		_solutionGrid[x + dx, y + dy] = "x";
+		_solutionGrid[x + (dx * 2), y + (dy * 2)] = op;
+		_solutionGrid[x + (dx * 3), y + (dy * 3)] = b.ToString();
+		_solutionGrid[x + (dx * 4), y + (dy * 4)] = "=";
+		_solutionGrid[x + (dx * 5), y + (dy * 5)] = c.ToString();
+
+		// Ajouter les nombres placés pour les intersections futures
+		_placedNumbers.Add(new PlacedNumber { X = x, Y = y, Value = a, IsHorizontal = horiz, IsVariable = false });
+		_placedNumbers.Add(new PlacedNumber { X = x + (dx * 3), Y = y + (dy * 3), Value = b, IsHorizontal = horiz, IsVariable = false });
+		_placedNumbers.Add(new PlacedNumber { X = x + (dx * 5), Y = y + (dy * 5), Value = c, IsHorizontal = horiz, IsVariable = false });
 	}
 }
